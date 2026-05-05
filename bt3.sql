@@ -1,0 +1,30 @@
+CREATE DATABASE fraud_detection;
+USE fraud_detection;
+
+CREATE TABLE bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO bookings (user_id, status) VALUES
+(1,'CANCELLED'),(1,'CANCELLED'),(1,'CANCELLED'),
+(1,'CANCELLED'),(1,'CANCELLED'),(1,'CANCELLED'),
+(1,'CONFIRMED'),(1,'CONFIRMED'),(1,'CONFIRMED'),(1,'CONFIRMED'),
+
+(2,'CANCELLED'),(2,'CONFIRMED'),(2,'CONFIRMED'),
+
+(3,'CANCELLED'),(3,'CANCELLED'),(3,'CANCELLED'),
+(3,'CANCELLED'),(3,'CANCELLED'),(3,'CANCELLED'),
+(3,'CANCELLED'),(3,'CONFIRMED'),(3,'CONFIRMED'),(3,'CONFIRMED');
+
+SELECT 
+    user_id,
+    COUNT(*) AS total_bookings,
+    SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) AS cancelled_count
+FROM bookings
+GROUP BY user_id
+HAVING 
+    COUNT(*) >= 10
+    AND SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) > 5;
